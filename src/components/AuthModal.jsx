@@ -6,6 +6,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
 
   if (!isOpen) return null;
 
@@ -14,6 +15,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
     const userData = {
       name: isSignUp ? name : email.split("@")[0],
       email,
+      address,
       phone: phone || "0300-1234567",
     };
     onLoginSuccess(userData);
@@ -47,11 +49,13 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           {isSignUp && (
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Full Name
+              </label>
               <input
                 type="text"
                 required
-                placeholder="e.g. Touheed Ahmed"
+                placeholder="e.g. Your Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
@@ -60,11 +64,13 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              Email Address
+            </label>
             <input
               type="email"
               required
-              placeholder="touheed@example.com"
+              placeholder="Your@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-teal-600"
@@ -73,7 +79,9 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
 
           {isSignUp && (
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Karachi Mobile Number</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Karachi Mobile Number
+              </label>
               <input
                 type="tel"
                 required
@@ -86,7 +94,24 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess }) {
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <label className="block text-sm font-semibold text-gray-700 mb-1">
+              Full Address
+            </label>
+            <input
+              type="text"
+              name="address"
+              required
+              placeholder="House #, Street, Area, Karachi"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:border-teal-600"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              Password
+            </label>
             <input
               type="password"
               required
